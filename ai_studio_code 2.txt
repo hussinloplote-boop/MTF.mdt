@@ -1,0 +1,12 @@
+PORT=3000
+NODE_ENV=development
+COOKIE_SECURE=false
+
+# غيّر هذا المفتاح إلى نص عشوائي طويل جداً
+SESSION_SECRET=change_this_to_a_long_random_secret_string_64_chars
+
+# بيانات القائد العام الأول عند تشغيل النظام لأول مرة
+ADMIN_USERNAME=commander
+ADMIN_PASSWORD=ChangeMe@Strong123!
+ADMIN_DISPLAY_NAME=القائد العام
+ADMIN_SERVICE_NO=MF-0001
