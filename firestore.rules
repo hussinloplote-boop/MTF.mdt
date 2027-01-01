@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function activeUser() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        myProfile().status == "active";
+    }
+    function canApprove() {
+      return activeUser() && myProfile().canApproveMembership == true;
+    }
+
+    // Applicant may create only their own pending request.
+    match /membershipRequests/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == "pending";
+      allow read: if signedIn() && (request.auth.uid == uid || canApprove());
+      allow update, delete: if canApprove()
+        && request.resource.data.status in ["approved", "rejected"];
+    }
+
+    // Profiles are provisioned/activated only by trusted admin tooling.
+    // Never allow a client to grant itself role, rank, or approval privileges.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || canApprove());
+      allow create, update, delete: if false;
+    }
+
+    // Example protected app data. Tighten per collection and role before production.
+    match /{collection}/{document=**} {
+      allow read, write: if activeUser() && collection in [
+        "personnel", "reports", "leaveRequests", "complaints",
+        "promotions", "penalties", "regulations", "auditLogs"
+      ];
+    }
+  }
+}
