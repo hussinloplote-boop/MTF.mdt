@@ -1,0 +1,10 @@
+{
+  "name": "military-force-mdt-functions",
+  "description": "Trusted approval and role management for MILITARY FORCE MDT",
+  "main": "index.js",
+  "engines": { "node": "20" },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.2"
+  }
+}
