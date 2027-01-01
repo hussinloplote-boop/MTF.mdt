@@ -12,8 +12,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:
 @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.grid,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.quick{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.ranklist{grid-template-columns:1fr}}
 
 /* Sector identity logo */
-.sector-logo{width:104px;height:104px;object-fit:contain;border-radius:50%;display:block;margin:0 auto 14px;border:1px solid #c7a45a88;background:#050505;box-shadow:0 0 24px #c7a45a20}
-.side-logo{width:48px;height:48px;flex:0 0 48px;margin:0;border:1px solid #c7a45a66}
+.sector-logo{width:124px;height:124px;object-fit:contain;object-position:center;display:block;margin:0 auto 14px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.side-logo{width:60px;height:60px;flex:0 0 60px;margin:0;object-fit:contain;object-position:center;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
 .auth-tab{background:#0d1923;border:1px solid var(--line);color:var(--muted);padding:10px;border-radius:9px}
