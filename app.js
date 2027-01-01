@@ -10,7 +10,7 @@ const firebaseConfig = {
   projectId: "newhaven-a0beb",
   storageBucket: "newhaven-a0beb.firebasestorage.app",
   messagingSenderId: "276712471898",
-  appId: "1:276712471898:web:2ff195af8ca8c47a6a8763"
+  appId: "1:276712471898:web:0a5172e9f6c81c536a8763"
 };
 const $ = id => document.getElementById(id);
 const ranks = ["PVT","PV2","PFC","SPC","CPL","SGT","SSG","SFC","MSG","1SG","SGM","CSM","2LT","1LT","CPT","MAJ","LTC","COL","BG","MG","LTG","GEN"];
